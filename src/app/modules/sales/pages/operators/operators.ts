@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Operator } from '../../../../core/domain/models/operator.model';
 import { GetOperatorsUseCase } from '../../../../core/domain/use-cases/operators/get-operators.usecase';
-import { catchResponse } from '../../../../infrastructure/methods/catch-response.operator';
+import { catchResponse } from '../../../../core/infrastructure/methods/catch-response.operator';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { CreateOperatorUseCase } from '../../../../core/domain/use-cases/operators/create-operator.usecase';
 import { NotificationService } from '../../../../shared/components/notification/notification.service';

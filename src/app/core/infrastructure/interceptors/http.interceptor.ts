@@ -1,6 +1,6 @@
 import { HttpEvent, HttpHandlerFn, HttpRequest } from "@angular/common/http";
 import { Observable } from "rxjs";
-import { ENVIRONMENT } from "../../config/environment.token";
+import { ENVIRONMENT } from "../../../config/environment.token";
 import { inject } from "@angular/core";
 
 export function HttpInterceptor(req: HttpRequest<any>, next: HttpHandlerFn): Observable<HttpEvent<any>> {

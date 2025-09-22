@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
-import { RechargesHttpService } from '../../core/application/services/recharges-http.service';
+import { RechargesHttpService } from '../../../core/application/services/recharges-http.service';
 import { Observable } from 'rxjs';
-import { AddRecharge } from '../../core/domain/models/recharge.model';
+import { AddRecharge } from '../../../core/domain/models/recharge.model';
 import { HttpClient } from '@angular/common/http';
-import { ResumeRecharge } from '../../core/domain/models/resume-recharge.model';
+import { ResumeRecharge } from '../../../core/domain/models/resume-recharge.model';
 
 @Injectable({
   providedIn: 'root',

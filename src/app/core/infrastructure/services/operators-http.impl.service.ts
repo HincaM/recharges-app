@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { OperatorsHttpService } from '../../core/application/services/operators-http.service';
+import { OperatorsHttpService } from '../../../core/application/services/operators-http.service';
 import { Observable } from 'rxjs';
-import { CreateOperator, Operator } from '../../core/domain/models/operator.model';
+import { CreateOperator, Operator } from '../../../core/domain/models/operator.model';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({

@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { GetResumeRechargesUseCase } from '../../../../../../core/domain/use-cases/recharges/get-resume-recharges.usecase';
 import { ResumeRecharge } from '../../../../../../core/domain/models/resume-recharge.model';
-import { catchResponse } from '../../../../../../infrastructure/methods/catch-response.operator';
+import { catchResponse } from '../../../../../../core/infrastructure/methods/catch-response.operator';
 import { RechargesService } from '../../services/recharges.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CurrencyPipe, DecimalPipe } from '@angular/common';

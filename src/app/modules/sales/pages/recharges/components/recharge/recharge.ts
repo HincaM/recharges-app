@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { AddRechargeUseCase } from '../../../../../../core/domain/use-cases/recharges/add-recharge.usecase';
 import { GetOperatorsUseCase } from '../../../../../../core/domain/use-cases/operators/get-operators.usecase';
 import { Operator } from '../../../../../../core/domain/models/operator.model';
-import { catchResponse } from '../../../../../../infrastructure/methods/catch-response.operator';
+import { catchResponse } from '../../../../../../core/infrastructure/methods/catch-response.operator';
 import { RechargesService } from '../../services/recharges.service';
 import { NotificationService } from '../../../../../../shared/components/notification/notification.service';
 
@@ -50,8 +50,9 @@ export class Recharge {
   }
 
   public addRecharge(): void {
-    if (this.rechargeForm?.invalid) return;
+    if (this.rechargeForm?.invalid || this.loading()) return;
 
+    this.loading.set(true);
     const { amount, phoneNumber, operator } = this.rechargeForm?.getRawValue();
     this.addRechargeUseCase.execute({
       amount: amount,
@@ -70,6 +71,7 @@ export class Recharge {
         } else {
           this.notificationSvc.show(`Error al agregar la recarga`);
         }
+        this.loading.set(false);
       });
   }
 }
