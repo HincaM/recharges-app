@@ -13,7 +13,18 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@domain": [
+        "./src/app/core/domain"
+      ],
+      "@application": [
+        "./src/app/core/application"
+      ],
+      "@infrastructure": [
+        "./src/app/infrastructure"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

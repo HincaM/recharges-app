@@ -1,0 +1,40 @@
+<div class="col-6 p-4">
+  <div class="card">
+    <div class="card-header">
+      <h1 class="card-title">Operadores</h1>
+    </div>
+    <div class="card-body">
+      <div class="d-flex justify-content-between gap-4">
+
+        <div class="form-group w-100" [formGroup]="operatorForm">
+          <label>Nombre</label>
+          <input type="text" class="form-control" formControlName="name">
+          @if (operatorForm.get('name')?.touched && operatorForm.get('name')?.errors?.['required']) {
+          <div class="alert alert-danger">
+            El nombre es requerido
+          </div>
+          }
+        </div>
+        <button class="btn btn-primary position-relative mt-4" style="height: 40px;" (click)="addOperator()"
+          [disabled]="operatorForm.invalid || loading()">Agregar</button>
+      </div>
+      <div class="mt-4"></div>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th class="text-center">Id</th>
+            <th class="text-center">Operador</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (operator of operators(); track operator.id) {
+          <tr>
+            <td>{{operator.id}}</td>
+            <td>{{operator.name}}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

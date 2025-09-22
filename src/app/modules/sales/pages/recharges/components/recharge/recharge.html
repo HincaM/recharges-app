@@ -1,0 +1,60 @@
+<div class="col-6 offset-3 p-4">
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title">Recarga</h1>
+        </div>
+        @if (rechargeForm) {
+        <div class="card-body" [formGroup]="rechargeForm!">
+            <div class="form-group">
+                <label>Operador</label>
+                <select class="form-control" formControlName="operator">
+                    @for (operator of operators(); track operator.id) {
+                    <option value="{{operator.id}}">{{operator.name}}</option>
+                    }
+                </select>
+                @if (rechargeForm.get('operator')?.touched && rechargeForm.get('operator')?.errors?.['required']) {
+                <div class="alert alert-danger">
+                    El operador es requerido
+                </div>
+                }
+            </div>
+            <div class="form-group">
+                <label>Número de teléfono</label>
+                <input class="form-control" type="string" formControlName="phoneNumber" maxlength="10">
+                @if (rechargeForm.get('phoneNumber')?.touched) {
+                @if (rechargeForm.get('phoneNumber')?.errors?.['required'])
+                {
+                <div class="alert alert-danger">
+                    El número de teléfono es requerido
+                </div>
+                }
+                @if (rechargeForm.get('phoneNumber')?.errors?.['pattern']) {
+                <div class="alert alert-danger">
+                    El número de teléfono son solo números y debe tener 10 dígitos
+                </div>
+                }
+                }
+            </div>
+            <div class="form-group">
+                <label>Monto</label>
+                <input #amountInput class="form-control" type="number" formControlName="amount"
+                    (focus)="amountInput.select()">
+                @if (rechargeForm.get('amount')?.touched) {
+                @if (rechargeForm.get('amount')?.errors?.['required']) {
+                <div class="alert alert-danger">
+                    El monto es requerido
+                </div>
+                }
+                @if (rechargeForm.get('amount')?.errors?.['min']) {
+                <div class="alert alert-danger">
+                    El monto debe ser mayor a 1000
+                </div>
+                }
+                }
+            </div>
+            <button class="btn btn-primary" (click)="addRecharge()" [disabled]="rechargeForm.invalid || loading()">Recargar</button>
+        </div>
+        }
+
+    </div>
+</div>
